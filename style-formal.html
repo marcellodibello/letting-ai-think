@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude’s rewrites: Formal | Letting AI think</title>
+<meta name="description" content="Claude rewrote the paper in different styles.">
+<meta property="og:title" content="Claude’s rewrites: Formal">
+<meta property="og:description" content="Claude rewrote the paper in different styles.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="expect" href="#ready" blocking="render">
+<script>document.documentElement.classList.add('js')</script>
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "./*"}, "eagerness": "moderate"}]}</script>
+</head>
+<body class="style">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="wrap"><a class="home" href="index.html">Letting AI think</a>
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Main"><a href="paper.html" data-nav="paper">Our paper</a><a href="review.html" data-nav="review">AI review</a><a href="revisions.html#typos" data-nav="revisions">AI revisions</a><a href="style-plain.html" data-nav="styles" aria-current=page>AI rewrites</a><a href="question-1.html" data-nav="question">AI questions</a><a href="index.html#framework" data-nav="argue">Our framework</a></nav></div></header>
+<div class="bar"><div class="wrap"><p class="what">Claude’s rewrites</p><nav class="segs" aria-label="Which style"><a class="seg2" href="style-plain.html">Plain</a><a class="seg2" href="style-magazine.html">Magazine</a><a class="seg2" href="style-continental.html">Continental</a><a class="seg2" href="style-formal.html" aria-current=page>Formal</a><a class="seg2" href="style-dialogue.html">Dialogue</a></nav></div></div>
+<div class="wrap read"><nav class="toc " aria-label="Sections"><details open><summary>Sections</summary><ol><li><a class="tt" href="#section-1">0. Scope and terminology</a></li>
+<li><a class="tt" href="#section-2">1. Definitions</a></li>
+<li><a class="tt" href="#section-3">2. Descriptive theses (the "can")</a></li>
+<li><a class="tt" href="#section-4">3. The constitutive-outsourcing argument</a></li>
+<li><a class="tt" href="#section-5">4. The process argument and the task-sensitive principle</a></li>
+<li><a class="tt" href="#section-6">5. Outcome-oriented inquiry: performance and system-level defeat</a></li>
+<li><a class="tt" href="#section-7">6. The second-order-evidence requirement</a></li>
+<li><a class="tt" href="#section-8">7. The instrument/judgment dilemma</a></li>
+<li><a class="tt" href="#section-9">8. Transparency and explainability</a></li>
+<li><a class="tt" href="#section-10">9. Conclusion: the three-axis decision schema</a></li>
+<li><a class="tt" href="#section-11">PS: On our use of AI</a></li>
+</ol></details></nav><main id="main"><article class="text">
+<h1>Should We Let AI Think for Us? — Analytic-formal version</h1>
+<blockquote><em>This is an AI-generated rewrite of the original paper in an analytic-formal register: explicit definitions, numbered theses and principles, and arguments set out as premises and conclusions. The argument and its conclusions are unchanged, but it also includes some of Claude's additions to the paper. One of several variants for the companion website — readers are invited to judge.</em></blockquote>
+<h2 id="section-1">0. Scope and terminology</h2>
+<p><strong>Scope. </strong>We do not treat existential or civilizational risk. We assume throughout the <em>Control Assumption </em>(CA): humans retain the standing to make meaningful choices about whether, when, and how AI is deployed. If CA is false, nothing below applies.</p>
+<p><strong>"AI." </strong>A disjunctive kind ranging over: (a) <em>symbolic/expert systems </em>(rule-governed, transparent); (b) <em>machine-learning systems </em>(data-trained, performance tied to training/deployment match); (c) <em>general-purpose LLM chatbots and agents </em>(cross-domain, fluent, hard to assess). Claims are indexed to a subtype where the subtype matters.</p>
+<h2 id="section-2">1. Definitions</h2>
+<p class=li><strong>D1 (Inquiry). </strong>An inquiry <em>I </em>is a coordinated, rule-governed effort by an agent or agents to settle a question by rational means, paradigmatically by evidence.</p>
+<p class=li><strong>D2 (Components). </strong><em>I </em>decomposes into six components: <em>aim </em>(a), <em>question-and-admissible-answers </em>(q), <em>method </em>(m), <em>process </em>(p), <em>inquirers </em>(n), <em>contextual constraints </em>(c).</p>
+<p class=li><strong>D2.1 (Aim). </strong>a fixes I's success-conditions and its legitimate stopping point.</p>
+<p class=li><strong>D2.2 (Question). </strong>q partitions the space of admissible answers; framing q co-determines which answers are admissible.</p>
+<p class=li><strong>D2.3 (Method). </strong>m is the internal norm-set for gathering/weighing/using evidence; m must fit a.</p>
+<p class=li><strong>D2.4 (Process). </strong>p is m as actually executed, subject to finite time/resources and distortion.</p>
+<p class=li><strong>D2.5 (Inquirers). </strong>n are the agents in their roles/authority; roles may be constitutive of m (e.g., the adversarial trial).</p>
+<p class=li><strong>D2.6 (Constraints). </strong>c are external pressures (time, cost, power, incentives) that shape and may distort I.</p>
+<p class=li><strong>D3 (Outsourcing, degree). </strong>A task t is outsourced to AI to degree d ∈ [0,1], where d is the fraction of the work constitutive of t performed by AI rather than by the human who would otherwise perform it. d=0: purely human. d=1: full automation of t. <em>Assistance </em>and <em>automation </em>are the low and high regions of d.</p>
+<p class=li><strong>D4 (AI as inquirer). </strong>If, for every component x ∈ {a,q,m,p}, d(x)=1, then AI has become the <em>inquirer </em>(a limiting case).</p>
+<p class=li><strong>D5 (Constitutive vs instrumental components). </strong>The <em>constitutive </em>components are {a, q}: they individuate I as the inquiry it is. The <em>instrumental </em>components are the task-sets of {m, p}: evidence-gathering, hypothesis-generation, evidence-assessment, etc.</p>
+<p class=li><strong>D6 (Outcome- vs process-oriented inquiry). </strong>I is <em>outcome-oriented </em>to the degree its value depends only on the correctness of its result; <em>process-oriented </em>to the degree its value depends on features of the process of reaching the result. (A continuum; most I are mixed.)</p>
+<p class=li><strong>D7 (Process-dependent goods, PDGs). </strong>Goods realized by a human's performing (part of) I, over and above the result: transformative/educational, experiential, relational, and authorial/ownership goods.</p>
+<p class=li><strong>D8 (Merely- vs thinner-instrumental task). </strong>Within a process-oriented I, an instrumental task t is <em>merely instrumental </em>if its value is exhausted by the quality of its output; <em>thinner- instrumental </em>if, in addition, its human performance realizes PDGs.</p>
+<p class=li><strong>D8.1 (Criterion for thinner-instrumental). </strong>t is thinner-instrumental to the degree that a human's performing t (i) exercises/develops a capacity whose cultivation is part of a; or (ii) is where authorship/ownership of the conclusion attaches; or (iii) enacts a relation constitutive of I. t is merely instrumental iff it satisfies none of (i)–(iii). <em>(This criterion is independent of the verdict it delivers, blocking circularity.)</em></p>
+<p class=li><strong>D9 (First-order vs second-order evidence). </strong><em>First-order </em>evidence bears on the object-question of I. <em>Second-order </em>evidence bears on the reliability of the process/tool that produced a first-order output (track records, error rates, calibration). <em>(Related to but distinct from higher-order evidence in the epistemologist's sense, which concerns the standing of one's own first-order response.)</em></p>
+<p class=li><strong>D10 (Instrument vs judgment-exercising system). </strong>An <em>instrument </em>behaves by parameters fixed in advance by humans; its outputs are rule-determined. A <em>judgment-exercising </em>system performs tasks that, in humans, require judgment: determining how a general criterion bears on a particular case where the rule underdetermines its application.</p>
+<h2 id="section-3">2. Descriptive theses (the "can")</h2>
+<p class=li><strong>T1. </strong>AI can assist in, or (at d→1) automate, each component of I: mapping a; framing q and generating candidate answers (e.g., protein-structure prediction); extending m/p (retrieval, extraction, pattern-detection at superhuman scale); and, via agentic systems, approaching D4.</p>
+<p class=li><strong>T2. </strong>Current LLMs are weak at <em>assessing </em>evidential sufficiency; apparent confidence can mask incapacity (e.g., systematic over-generalization in research summaries). Hence T1's automation claim is strongest for gathering, weakest for assessment.</p>
+<h2 id="section-4">3. The constitutive-outsourcing argument</h2>
+<p class=li><strong>P3.1. </strong>Outsourcing instrumental components leaves {a, q} — the <em>what </em>and <em>why </em>of I — with the human; outsourcing constitutive components transfers control over the direction and purpose of I.</p>
+<p class=li><strong>P3.2. </strong>The choice of {a, q} expresses and helps constitute the agent's values; such values are not antecedent facts to be discovered but are formed through deliberative, market, and democratic practices.</p>
+<p class=li><strong>P3.3. </strong>Routine outsourcing of {a, q} would erode the practices in P3.2 and, over time, void the counterfactual "the question we would have asked."</p>
+<p class=li><strong>C3 (First verdict). </strong>Outsourcing the constitutive components is <em>distinctively </em>problematic: the loss is of agency/authority, not merely of skill. Outsourcing instrumental components is <em>pro tanto </em>less problematic. <em>(Narrow exception: an AI that reliably tracks the agent's own counterfactual {a,q} does not alienate authority — provided the human practice is not thereby extinguished.)</em></p>
+<p><em>Remark (stability of D5). </em>The constitutive/instrumental distinction is <em>functional </em>(role-relative to I), not a fixed partition. Because AI reshapes tractability, instrumental-level outsourcing can feed back onto {a, q}; this is a further reason for caution, not a collapse of D5. Hypothesis generation is a boundary case: instrumental insofar as it proposes candidates within a fixed q; constitutive-leaning insofar as it fixes the admissible-answer set.</p>
+<h2 id="section-5">4. The process argument and the task-sensitive principle</h2>
+<p class=li><strong>P4.1. </strong>In a process-oriented I, some tasks' human performance is constitutive of I's value (via D7, D8).</p>
+<p class=li><strong>P4.2. </strong>Outsourcing such a task to AI removes the PDGs it would realize, even if AI's output is superior.</p>
+<p class=li><strong>C4.1 (Gradient interdiction). </strong>The more process-oriented I is, the stronger the reason against outsourcing any task of I — up to a decisive reason at the pure-process limit, where no superior outcome exists against which the PDG-loss could be traded.</p>
+<p class=li><strong>C4.2 (Commensurability below the limit). </strong>Where I is mixed, PDG-losses and outcome-gains are commensurable and must be weighed (e.g., forgoing the understanding from one proof to secure the results of many).</p>
+<p class=li><strong>P1 (Task-sensitive outsourcing principle). </strong>In deciding whether to outsource a task/subtask t of a process-oriented I to AI, weigh the PDGs a human would realize by performing t (per D8.1). The greater t's PDG-contribution, the stronger the reason not to outsource t — even against gains in efficiency/performance.</p>
+<p><em>Corollary. </em>Merely-instrumental tasks (D8, failing D8.1) may be outsourced without significant PDG-loss; thinner-instrumental tasks may not. <em>(This dissolves the "proves-too-much" objection: calculators, proof assistants, and writing typically automate merely-instrumental subtasks; where a tool automates a thinner-instrumental one, the same interdiction applies. It also answers the substitution objection: PDGs are typically inquiry-specific, and where fungible, P1 still governs which I to retain.)</em></p>
+<h2 id="section-6">5. Outcome-oriented inquiry: performance and system-level defeat</h2>
+<p><strong>Performance risks </strong>(each defeasible, none universal):</p>
+<p class=li><strong>R1 (Homogenization). </strong>LLMs reproduce dominant patterns and efface minority ones; recursive training on AI output → distributional "collapse." Harmful where heterodoxy drives progress; benign where the domain seeks uniformity, or where AI dilates the search space.</p>
+<p class=li><strong>R2 (Unreliability). </strong>Confident fabrication (incentivized by training regimes that reward guessing over calibrated uncertainty) and metacognitive failure (poor recognition of the unanswerable).</p>
+<p class=li><strong>R3 (Bias). </strong>Systematic departure from a correctness-norm (e.g., evidence weighted independently of merit); lies at the intersection of R1 and R2; most damaging when covert.</p>
+<p class=li><strong>P2 (Better Performance Principle). </strong>For an instrumental task t in an outcome-oriented I: good evidence that AI performs t better than the realistically-available human provides a <em>prima facie </em>reason to delegate t. This reason is defeasible by evidence that costs or system-level effects prevent the task-advantage from translating into improved performance of I.</p>
+<p class=li><strong>P2.1 (Comparison class). </strong>The relevant comparison is AI vs. the human performance <em>realistically available</em>, not the best conceivable human.</p>
+<p class=li><strong>P2.2 (Full cost accounting). </strong>Infrastructure and interaction costs count against delegation; where AI's advantage is large enough (e.g., search at scale), it dominates these costs.</p>
+<p class=li><strong>P2.3 (Systemic defeat). </strong>Task-level superiority ⇏ inquiry-level superiority: insertion of AI generates supervision/verification burdens, coordination costs, and deskilling. (Illustration: CAD in mammography did not improve overall diagnostic accuracy.)</p>
+<p class=li><strong>C5 (Oversight corollary). </strong>A human "in the loop" is not a costless safeguard; it is an added error-source. Where oversight is ill-supported (poor calibration, low base rates, weak feedback, automation bias), the hybrid may perform ≤ AI-alone. Oversight must be <em>justified by its contribution</em>, not assumed. (Cf. the automation literature: monitoring roles must be designed to preserve competence.)</p>
+<h2 id="section-7">6. The second-order-evidence requirement</h2>
+<p class=li><strong>P6.1. </strong>By P2, warranted delegation in outcome-oriented I requires good second-order evidence of AI's superior performance on t.</p>
+<p class=li><strong>P6.2 (First-order competence lemma). </strong>Producing second-order evidence (benchmarks, validation sets) requires agents with first-order competence in the domain — even though most users will lack it.</p>
+<p class=li><strong>C6. </strong>Responsible reliance requires an <em>epistemic infrastructure</em>: sustained validation/audit plus retained first-order competence (a division of epistemic labor). If a community loses all first-order competence, its reliance rests on blind trust, not evidence. <em>(Rational dependence requires appreciation of a source's credentials, not deference; and trusting a system is a stronger relation than relying on an instrument.)</em></p>
+<h2 id="section-8">7. The instrument/judgment dilemma</h2>
+<p class=li><strong>P7.1. </strong>The second-order-evidence scheme (C6) works for <em>instrument-like </em>systems (D10): narrow, rule-bound, benchmarkable, transferable.</p>
+<p class=li><strong>P7.2. </strong>General-purpose/judgment-exercising systems (D10) are context-sensitive: test conditions need not match use conditions; small prompt/domain shifts alter output quality; "relevance" varies across domains (contract law ≠ immigration law). A track record of <em>judgment </em>is therefore hard to constitute.</p>
+<p class=li><strong>P7.3. </strong>The systems of greatest interest are precisely the judgment-exercising ones (by their flexibility).</p>
+<p class=li><strong>C7 (Dilemma). </strong>The most reliably deployable AI is the least innovative; the most innovative AI is the least reliably deployable. Restricting use to instrument-like systems forgoes the innovation that motivates adoption.</p>
+<h2 id="section-9">8. Transparency and explainability</h2>
+<p>Motivation: by C7, and because homogenization resists measurement (any single metric privileges what it captures — a Goodhart dynamic — though some homogenization <em>is </em>measurable via diversity/coverage metrics), the performance route is often insufficient.</p>
+<p class=li><strong>D11 (Two achievements). </strong>Reliance on AI may secure <em>justification </em>(warrant to believe a particular output correct) and/or <em>accountability </em>(rendering reliance contestable/correctable).</p>
+<p class=li><strong>P8 (Humility model). </strong>Where second-order evidence is unavailable/incomplete, reliance on AI in outcome-oriented I should be (i) <em>disclosed </em>and (ii) <em>explained</em>: the role of AI's outputs documented in sufficient detail to leave an auditable trace, together with a justification of <em>why </em>reliance was warranted in the instant case.</p>
+<p class=li><strong>P8.1. </strong>The humility model delivers accountability directly and justification only <em>diachronically </em>(at the level of the practice, by keeping I correctable), not by certifying any output. It thus improves the reliability of I-as-a-whole without improving any particular output.</p>
+<p class=li><strong>P8.2 (Four explanation schemas). </strong>A warrant for reliance may be (α) <em>performance-based </em>(track record + similarity argument); (β) <em>mechanism-based </em>(why errors are unlikely here); (γ) <em>safeguard-based </em>(independent cross-checks, model-agreement); (δ) <em>limited-role-based </em>(the output bears only restricted weight, e.g., candidate-generation for further verification).</p>
+<p class=li><strong>P8.3 (Non-reduction). </strong>(α) reduces to the performance route, but (β)–(δ) do not: (β),(γ) license reliance by making errors <em>detectable</em>; (δ) by <em>capping the weight the output may bear</em>, so that even an erroneous output cannot alone carry I to a false conclusion. Hence the humility model has justificatory content precisely where a track record is unavailable.</p>
+<p class=li><strong>P8.4 (Contrast with XAI). </strong>Standard explainable AI asks the <em>system </em>to explain its output; P8 asks the <em>inquirer </em>to justify reliance. P8 is more modest (compatible with acknowledged uncertainty about reliability) and more demanding (if no defensible explanation is available, reliance was unwarranted).</p>
+<p class=li><strong>P8.5 (Cost of transparency). </strong>Disclosure is not costless (it can distort the practice toward the legible); disclosure should target AI's role specifically, calibrated to auditability.</p>
+<h2 id="section-10">9. Conclusion: the three-axis decision schema</h2>
+<p>The question "should we let AI think for us?" is not answerable in the generic. It is refracted along three axes:</p>
+<p class=li>1. <strong>Inquiry axis (D6): </strong>outcome- vs process-oriented. Outsourcing is more problematic as I is more process-oriented.</p>
+<p class=li>2. <strong>Task axis (D5, D8): </strong>constitutive vs instrumental; instrumental subdivided into merely- and thinner-instrumental. Retain the constitutive; the mechanical may be outsourced (even within process-oriented I); the thinner-instrumental is to be withheld where it constitutes I's value.</p>
+<p class=li>3. <strong>Justification axis (P2, P8): </strong>reliability-based (apt for instrument-like systems) vs transparency-and-explainability-based (where reliability evidence is wanting).</p>
+<p><strong>C9 (Master verdict). </strong>Delegation to AI is <em>least </em>problematic for narrow, merely-instrumental tasks in outcome-oriented inquiry under established superior performance; <em>most </em>problematic where AI sets a, frames q, weighs reasons, or exercises open-ended judgment in an inquiry whose value depends on human participation. The intermediate terrain — where humans and AI divide the labor, and gains at one stage generate burdens at another — is decided not by any single axis but by how the axes, costs, and system-level effects jointly balance for I as a whole. The general form of this calculus is here made explicit; its resolution for particular inquiries is left open.</p>
+<h2 id="section-11">PS: On our use of AI</h2>
+<p>Our own reliance was limited (prose clarity, alternative framings, locating out-of-field literature); revisions were, in the main, done by hand, and the organization, claims, and arguments remain ours. We considered heavier reliance — e.g., assigning a draft to an AI to referee and revise — and, following Queneau's <em>Exercises in Style</em>, we produced rewrites in different registers (concise, technical, plain, vivid). The accompanying website presents these, so readers may judge whether greater AI involvement would improve or degrade the work.</p><p class="endnote">Written by Claude.</p></article></main></div>
+<script src="site.js"></script>
+<span id="ready"></span>
+</body>
+</html>
